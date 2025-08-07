@@ -8,6 +8,8 @@ import ProductList from "@/components/commun/product-list";
 import { db } from "@/db";
 import { productTable } from "@/db/schema";
 
+import PartnerBrands from "./components/partner-brands";
+
 const Home = async () => {
   const products = await db.query.productTable.findMany({
     with: {
@@ -23,7 +25,6 @@ const Home = async () => {
   });
   const categories = await db.query.categoryTable.findMany({});
 
-  console.log(products);
   return (
     <>
       <Header />
@@ -38,7 +39,13 @@ const Home = async () => {
             className="h-auto w-full"
           />
         </div>
-        <ProductList products={products} title="Mais vendidos" />
+        <div>
+          <PartnerBrands></PartnerBrands>
+        </div>
+        <div className="px-5">
+          <ProductList products={products} title="Mais vendidos" />
+        </div>
+
         <div className="px-5">
           <CategorySelector categories={categories} />
         </div>
