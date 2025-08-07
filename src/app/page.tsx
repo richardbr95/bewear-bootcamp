@@ -1,9 +1,12 @@
+import { desc } from "drizzle-orm";
 import Image from "next/image";
 
 import CategorySelector from "@/components/commun/category-selector";
+import Footer from "@/components/commun/footer";
 import Header from "@/components/commun/header";
 import ProductList from "@/components/commun/product-list";
 import { db } from "@/db";
+import { productTable } from "@/db/schema";
 
 const Home = async () => {
   const products = await db.query.productTable.findMany({
@@ -12,6 +15,12 @@ const Home = async () => {
     },
   });
 
+  const nearlyCreatedProducts = await db.query.productTable.findMany({
+    orderBy: [desc(productTable.createdAt)],
+    with: {
+      variants: true,
+    },
+  });
   const categories = await db.query.categoryTable.findMany({});
 
   console.log(products);
@@ -43,6 +52,9 @@ const Home = async () => {
             className="h-auto w-full"
           />
         </div>
+
+        <ProductList products={nearlyCreatedProducts} title="Novos Produtos" />
+        <Footer />
       </div>
     </>
   );
