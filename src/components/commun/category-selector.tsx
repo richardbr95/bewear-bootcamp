@@ -1,0 +1,27 @@
+import { categoryTable } from "@/db/schema";
+
+import { Button } from "../ui/button";
+
+interface CategorySelectorProps {
+  categories: (typeof categoryTable.$inferSelect)[];
+}
+
+const categorySelector = ({ categories }: CategorySelectorProps) => {
+  return (
+    <div className="rounded-xl bg-[#F4EFFF] p-6">
+      <div className="grid grid-cols-2 gap-3">
+        {categories.map((category) => (
+          <Button
+            variant="ghost"
+            key={category.id}
+            className="rounded-full bg-white text-xs font-semibold"
+          >
+            {category.name}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default categorySelector;
