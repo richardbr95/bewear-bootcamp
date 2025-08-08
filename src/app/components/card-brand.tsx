@@ -9,14 +9,14 @@ const CardBrandPartners = ({
   titleBrand,
 }: CardBrandPartnersProps) => {
   return (
-    <div className="flex min-w-[120px] flex-col items-center gap-4">
-      <div className="relative h-[120px] w-[120px] flex-shrink-0">
+    <div className="flex w-full max-w-[120px] flex-col items-center gap-4">
+      <div className="relative aspect-square min-h-[80px] w-full max-w-[120px] flex-shrink-0">
         <Image
           src={imageSrc}
           alt={titleBrand}
           fill
           className="object-contain"
-          sizes="120px"
+          sizes="100vw"
         />
       </div>
       <div className="flex flex-col gap-1">

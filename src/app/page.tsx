@@ -10,6 +10,16 @@ import { productTable } from "@/db/schema";
 
 import PartnerBrands from "./components/partner-brands";
 
+const partnerBrands = [
+  { image: "/nike-brand.svg", titleBrand: "Nike" },
+  { image: "/adidas-brand.svg", titleBrand: "Adidas" },
+  { image: "/puma-brand.svg", titleBrand: "Puma" },
+  { image: "/nb-brand.svg", titleBrand: "New Balance" },
+  { image: "/converse-brand.svg", titleBrand: "Converse" },
+  { image: "/polo-brand.svg", titleBrand: "Polo" },
+  { image: "/zara-brand.svg", titleBrand: "Zara" },
+];
+
 const Home = async () => {
   const products = await db.query.productTable.findMany({
     with: {
@@ -40,11 +50,10 @@ const Home = async () => {
           />
         </div>
         <div>
-          <PartnerBrands></PartnerBrands>
+          <PartnerBrands brands={partnerBrands}></PartnerBrands>
         </div>
-        <div className="px-5">
-          <ProductList products={products} title="Mais vendidos" />
-        </div>
+
+        <ProductList products={products} title="Mais vendidos" />
 
         <div className="px-5">
           <CategorySelector categories={categories} />
