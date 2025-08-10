@@ -20,6 +20,7 @@ type CartItem = {
   id: string;
   quantity: number;
   productVariant: {
+    id: string;
     name: string;
     imageUrl: string;
     priceInCents: number;
@@ -55,6 +56,7 @@ export const Cart = () => {
                     key={item.id}
                     id={item.id}
                     productName={item.productVariant.product.name}
+                    productVariantId={item.productVariant.id}
                     productVariantName={item.productVariant.name}
                     producVariantImageUrl={item.productVariant.imageUrl}
                     productVariantPriceInCents={
