@@ -30,7 +30,7 @@ type CartItem = {
 };
 
 export const Cart = () => {
-  const { data: cart, isPending: cartIsLoading } = useQuery({
+  const { data: cart } = useQuery({
     queryKey: ["cart"],
     queryFn: () => getCart(),
   });
@@ -68,6 +68,7 @@ export const Cart = () => {
           </div>
           {cart?.items && cart?.items.length > 0 && (
             <div className="flex flex-col gap-4">
+              <Separator />
               <div className="flex items-center justify-between text-xs font-medium">
                 <p>Subtotal</p>
                 <p>{formatCentsToBRL(cart?.totalPriceInCents ?? 0)}</p>
