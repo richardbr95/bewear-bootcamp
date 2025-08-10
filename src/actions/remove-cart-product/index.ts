@@ -30,14 +30,15 @@ export const RemoveProductFromCart = async (
     },
   });
 
-  const cartDoesNotBelongToUser = cartItem?.cart.userId !== session.user.id;
+  if (!cartItem) {
+    throw new Error("Cart item not found");
+  }
+
+  const cartDoesNotBelongToUser = cartItem.cart.userId !== session.user.id;
 
   if (cartDoesNotBelongToUser) {
     throw new Error("Unauthorized");
   }
 
-  if (!cartItem) {
-    throw new Error("Cart item not found");
-  }
   await db.delete(cartItemTable).where(eq(cartItemTable.id, cartItem.id));
 };
