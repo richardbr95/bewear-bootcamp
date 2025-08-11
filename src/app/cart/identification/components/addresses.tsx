@@ -22,14 +22,24 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { shippingAddressTable } from "@/db/schema";
 import {
   getShippingAddressesQueryKey,
   useShippingAddresses,
 } from "@/hooks/queries/use-shipping-addresses";
 
-const Addresses = () => {
+interface AddressesProps {
+  shippingAddresses: (typeof shippingAddressTable.$inferSelect)[];
+}
+
+const Addresses = ({
+  shippingAddresses: initialShippingAddresses,
+}: AddressesProps) => {
   const [selectedAddress, setSelectedAddress] = useState<string | null>(null);
-  const { data: shippingAddresses } = useShippingAddresses();
+  const { data: shippingAddresses } = useShippingAddresses({
+    initialData: initialShippingAddresses,
+  });
+
   const queryClient = useQueryClient();
   const formSchema = z.object({
     email: z.email("E-mail inválido"),
@@ -82,6 +92,7 @@ const Addresses = () => {
       console.error(error);
     }
   }
+
   return (
     <Card>
       <CardHeader>
