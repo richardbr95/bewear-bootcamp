@@ -4,8 +4,10 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 
+const secret = process.env.BETTER_AUTH_SECRET || "default-secret-change-me";
+
 export const auth = betterAuth({
-  secret: process.env.BETTER_AUTH_SECRET,
+  secret,
   emailAndPassword: {
     enabled: true,
   },
