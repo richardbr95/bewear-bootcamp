@@ -1,4 +1,4 @@
-import z from "zod";
+import { z } from "zod";
 
 export const createShippingAddressSchema = z.object({
   email: z.email("E-mail inválido"),
