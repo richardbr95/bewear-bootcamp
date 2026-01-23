@@ -10,6 +10,8 @@ import { productTable } from "@/db/schema";
 
 import PartnerBrands from "./components/partner-brands";
 
+export const dynamic = "force-dynamic";
+
 const partnerBrands = [
   { image: "/nike-brand.svg", titleBrand: "Nike" },
   { image: "/adidas-brand.svg", titleBrand: "Adidas" },
