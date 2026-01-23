@@ -42,7 +42,7 @@ const Addresses = ({
 
   const queryClient = useQueryClient();
   const formSchema = z.object({
-    email: z.email("E-mail inválido"),
+    email: z.string().email("E-mail inválido"),
     fullName: z.string().trim().min(1, "Nome completo é obrigatório"),
     cpf: z
       .string()

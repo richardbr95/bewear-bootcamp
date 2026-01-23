@@ -29,16 +29,16 @@ import { authClient } from "@/lib/auth-client";
 const formSchema = z
   .object({
     name: z.string().trim().min(1, "Nome é obrigatório."),
-    email: z.email("E-mail Inválido."),
-    password: z.string("Senha Inválida.").min(8, "Senha Inválida."),
-    passwordConfirmation: z.string("Senha Inválida.").min(8, "Senha Inválida."),
+    email: z.string().email("E-mail Inválido."),
+    password: z.string().min(8, "Senha Inválida."),
+    passwordConfirmation: z.string().min(8, "Senha Inválida."),
   })
   .refine(
     (data) => {
       return data.password === data.passwordConfirmation;
     },
     {
-      error: "As senhas não coincidem",
+      message: "As senhas não coincidem",
       path: ["passwordConfirmation"],
     },
   );
